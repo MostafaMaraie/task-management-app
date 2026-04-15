@@ -1,0 +1,273 @@
+.page { min-height: 100vh; background: var(--gray-50); display: flex; flex-direction: column; }
+
+.center { flex: 1; display: flex; align-items: center; justify-content: center; }
+
+/* Board Header */
+.boardHeader {
+  background: var(--surface);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.2s ease;
+}
+
+.headerLeft { display: flex; align-items: center; gap: 14px; }
+
+.backLink {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--gray-500);
+  font-weight: 500;
+  transition: color 0.15s;
+  white-space: nowrap;
+}
+.backLink:hover { color: var(--primary); }
+
+.boardTitle { font-size: 18px; font-weight: 700; color: var(--gray-900); }
+.boardSubtitle { font-size: 12px; color: var(--gray-500); margin-top: 1px; }
+
+.headerRight { display: flex; align-items: center; gap: 12px; }
+
+.memberAvatars { display: flex; gap: 4px; }
+
+/* Filters */
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--gray-200);
+  flex-wrap: wrap;
+  transition: background 0.2s ease;
+}
+
+.searchWrap { position: relative; }
+
+.searchIcon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gray-400);
+  pointer-events: none;
+}
+
+.searchInput {
+  padding: 7px 10px 7px 30px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  font-size: 13px;
+  outline: none;
+  width: 220px;
+  background: var(--surface);
+  color: var(--gray-800);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.15s;
+}
+.searchInput:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79,70,229,0.1); }
+
+.filterSelect {
+  padding: 7px 10px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: var(--border-radius);
+  font-size: 13px;
+  outline: none;
+  background: var(--surface);
+  color: var(--gray-700);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.filterSelect:focus { border-color: var(--primary); }
+
+.taskCount { font-size: 13px; color: var(--gray-500); margin-left: auto; }
+
+/* Kanban */
+.kanban {
+  display: flex;
+  gap: 16px;
+  padding: 20px 24px;
+  overflow-x: auto;
+  flex: 1;
+  align-items: flex-start;
+}
+
+.column {
+  flex: 0 0 280px;
+  background: var(--gray-100);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 220px);
+}
+
+.columnHeader { padding: 12px 14px 8px; }
+
+.columnTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-700);
+}
+
+.count {
+  background: var(--gray-300);
+  color: var(--gray-600);
+  border-radius: 10px;
+  padding: 1px 7px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.taskList {
+  padding: 4px 10px 10px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Task Card */
+.taskCard {
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--gray-200);
+  cursor: pointer;
+  transition: box-shadow 0.15s, transform 0.1s, background 0.2s ease, border-color 0.2s ease;
+}
+.taskCard:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+
+.labels { display: flex; gap: 4px; margin-bottom: 6px; flex-wrap: wrap; }
+.label {
+  font-size: 10px;
+  background: rgba(79,70,229,0.1);
+  color: var(--primary);
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.taskTitle { font-size: 13px; font-weight: 500; color: var(--gray-800); margin-bottom: 4px; line-height: 1.4; }
+.taskDesc {
+  font-size: 12px;
+  color: var(--gray-500);
+  margin-bottom: 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cardMeta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+
+.due {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--gray-500);
+}
+.overdueText { color: var(--danger); font-weight: 500; }
+
+.checkCount {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--gray-500);
+}
+
+.assignees { display: flex; align-items: center; gap: 3px; }
+.moreAssignees {
+  font-size: 11px;
+  background: var(--gray-200);
+  color: var(--gray-600);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Add task form */
+.addForm { background: var(--surface); border-radius: 8px; padding: 10px; border: 1.5px solid var(--primary); display: flex; flex-direction: column; gap: 8px; }
+
+.addRow { display: flex; gap: 6px; }
+
+.miniSelect, .miniDate {
+  flex: 1;
+  padding: 5px 7px;
+  border: 1.5px solid var(--gray-200);
+  border-radius: 6px;
+  font-size: 12px;
+  outline: none;
+  background: var(--surface);
+  color: var(--gray-800);
+}
+.miniSelect:focus, .miniDate:focus { border-color: var(--primary); }
+
+.addActions { display: flex; gap: 6px; }
+
+.addTaskBtn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px;
+  background: none;
+  border: 1.5px dashed var(--gray-300);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--gray-500);
+  font-weight: 500;
+  transition: all 0.15s;
+}
+.addTaskBtn:hover { border-color: var(--primary); color: var(--primary); background: rgba(79,70,229,0.04); }
+
+/* Members modal */
+.membersModal { display: flex; flex-direction: column; gap: 16px; }
+
+.addMemberForm { display: flex; align-items: flex-end; gap: 10px; }
+.addMemberForm > * { flex: 1; }
+.addMemberForm > button { flex: 0; white-space: nowrap; }
+
+.divider { border: none; border-top: 1px solid var(--gray-100); }
+
+.memberList { display: flex; flex-direction: column; gap: 10px; }
+
+.memberItem { display: flex; align-items: center; gap: 10px; padding: 6px 0; }
+.memberItem > div { flex: 1; min-width: 0; }
+
+.memberName { font-size: 14px; font-weight: 500; color: var(--gray-800); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.memberEmail { font-size: 12px; color: var(--gray-500); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.roleTag {
+  font-size: 11px;
+  background: var(--gray-100);
+  color: var(--gray-600);
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.removeMember {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: var(--gray-400);
+  padding: 0 4px;
+  border-radius: 4px;
+  line-height: 1;
+}
+.removeMember:hover { background: #fee2e2; color: var(--danger); }
